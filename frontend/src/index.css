@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/*
+ * Thème STUDYLAB L1 : fond bleu nuit, textes clairs, accents bleu électrique.
+ * Contrastes vérifiés (WCAG AA, 4,5:1 pour le texte courant) :
+ *   ink sur night 15,9 · muted sur surface 7,2 · accent-text sur surface 5,4
+ *   blanc sur accent-strong 5,2 · danger-text sur surface 5,8.
+ * L'accent pur (#2F7BFF) sert aux bordures, icônes et grands éléments ;
+ * un texte blanc posé dessus n'atteindrait que 3,9:1.
+ */
+@theme {
+  --color-night: #0b1220;
+  --color-surface: #111b2e;
+  --color-raised: #17233a;
+  --color-line: #24324d;
+  --color-ink: #e6edf7;
+  --color-muted: #9aa8c2;
+  --color-accent: #2f7bff;
+  --color-accent-text: #4d8eff;
+  --color-accent-strong: #1e63e9;
+  --color-accent-strong-hover: #1a56cc;
+  --color-ok: #2bb673;
+  --color-warn: #f5a524;
+  --color-danger: #ef4e4e;
+  --color-danger-text: #f26b6b;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-night font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  ::selection {
+    @apply bg-accent/40 text-ink;
+  }
+}
