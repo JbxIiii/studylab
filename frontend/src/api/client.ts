@@ -29,7 +29,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
+export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
   try {
     response = await fetch(`${API_BASE}${path}`, {
@@ -51,4 +51,31 @@ export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
     )
   }
   return (await response.json()) as T
+}
+
+export function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
+  return apiRequest<T>(path, init)
+}
+
+export function apiSend<T>(method: 'POST' | 'PATCH' | 'PUT' | 'DELETE', path: string, body?: unknown) {
+  if (body instanceof FormData) {
+    return apiRequest<T>(path, { method, body })
+  }
+  return apiRequest<T>(path, {
+    method,
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+}
+
+/** Construit une chaîne de requête en ignorant les valeurs vides ; répète les tableaux. */
+export function queryString(params: Record<string, string | number | boolean | string[] | undefined | null>) {
+  const search = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === null || value === '' || value === false) continue
+    if (Array.isArray(value)) value.forEach((v) => search.append(key, v))
+    else search.append(key, String(value))
+  }
+  const text = search.toString()
+  return text ? `?${text}` : ''
 }

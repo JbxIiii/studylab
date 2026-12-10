@@ -45,3 +45,65 @@
     @apply bg-accent/40 text-ink;
   }
 }
+
+/* Rendu des documents Markdown importés (aperçu en lecture seule). */
+@layer components {
+  .prose-doc {
+    @apply max-w-3xl leading-7 text-ink;
+  }
+  .prose-doc > * + * {
+    @apply mt-4;
+  }
+  .prose-doc h1 {
+    @apply mt-8 text-2xl font-semibold;
+  }
+  .prose-doc h2 {
+    @apply mt-8 border-b border-line pb-1 text-xl font-semibold;
+  }
+  .prose-doc h3 {
+    @apply mt-6 text-lg font-semibold;
+  }
+  .prose-doc h4 {
+    @apply mt-5 font-semibold;
+  }
+  .prose-doc a {
+    @apply text-accent-text underline;
+  }
+  .prose-doc ul {
+    @apply list-disc pl-6;
+  }
+  .prose-doc ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-doc li + li {
+    @apply mt-1;
+  }
+  .prose-doc blockquote {
+    @apply border-l-4 border-accent/60 pl-4 text-muted;
+  }
+  .prose-doc code {
+    @apply rounded bg-raised px-1 py-0.5 font-mono text-[0.9em];
+  }
+  .prose-doc pre {
+    @apply overflow-x-auto rounded-lg border border-line bg-night p-4 text-sm leading-6;
+  }
+  .prose-doc pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-doc table {
+    @apply block w-full overflow-x-auto border-collapse text-sm;
+  }
+  .prose-doc th,
+  .prose-doc td {
+    @apply border border-line px-3 py-1.5 text-left align-top;
+  }
+  .prose-doc th {
+    @apply bg-raised font-semibold;
+  }
+  .prose-doc hr {
+    @apply my-8 border-line;
+  }
+  .prose-doc .katex-display {
+    @apply my-0;
+  }
+}

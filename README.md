@@ -9,7 +9,7 @@ L'architecture complète (modèle de données, import, API, doublons, IA, plan e
 | Phase | Contenu | État |
 |---|---|---|
 | 0 | Socle : API, base et migrations, worker, navigation | **Terminée** |
-| 1 | Import et bibliothèque | À venir |
+| 1 | Import et bibliothèque | **Terminée** |
 | 2 | Extraction (PDF, DOCX, HTML, TXT, Markdown) | À venir |
 | 3 | Revue humaine et doublons | À venir |
 | 4 | Référentiel et classement | À venir |
@@ -17,6 +17,17 @@ L'architecture complète (modèle de données, import, API, doublons, IA, plan e
 | 6 | Assistant IA (Claude, ChatGPT) | À venir |
 | 7 | Progression et tableau de bord | À venir |
 | 8 | Consolidation (OCR, sauvegardes, PostgreSQL) | À venir |
+
+## Importer ses documents (phase 1)
+
+Écran **Importer** : glisse des fichiers ou un dossier entier (par exemple ton dossier `S2`), ou utilise « Choisir un dossier ». Formats acceptés : PDF, Word (.docx), HTML, Markdown et texte.
+
+- Chaque fichier est identifié par son empreinte SHA-256 : un fichier déjà importé est signalé « Déjà présent » et n'est jamais stocké une seconde fois.
+- L'original est conservé intact, en lecture seule, dans `data/originals/`. Le chemin du dossier d'origine est gardé comme provenance.
+- Sont refusés, avec la raison : fichiers vides, formats non pris en charge, anciens .doc, extension trompeuse, archives suspectes. Un PDF protégé par mot de passe est accepté et signalé.
+- **Bibliothèque** : recherche, filtres, et pour chaque document une fiche avec aperçu (PDF page par page, Markdown avec formules et tableaux, texte, Word et HTML isolés et sans scripts), métadonnées modifiables et archivage réversible.
+
+Les documents exportés depuis Claude Docs s'importent au format Markdown (menu ⋯ > Exporter > Markdown).
 
 ## Prérequis
 
@@ -89,6 +100,8 @@ backend/
     db/         moteur, sessions, types portables SQLite/PostgreSQL, migrations
     models/     modèles SQLAlchemy : originaux, extraction, référentiel, journal
     jobs/       file de tâches en base et worker
+    services/   détection des formats, import et dédoublonnage, documents, aperçus
+    storage/    originaux immuables rangés sous leur empreinte SHA-256
     …           extraction, profils, doublons, recherche, IA : phases suivantes
   migrations/   migrations Alembic
   tests/

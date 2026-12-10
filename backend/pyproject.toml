@@ -2,7 +2,6 @@
 name = "studylab-backend"
 version = "0.1.0"
 description = "STUDYLAB L1 — API et worker de la bibliothèque documentaire de révision"
-readme = "../README.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",
@@ -11,13 +10,18 @@ dependencies = [
     "alembic>=1.13",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
+    "python-multipart>=0.0.9",
+    "charset-normalizer>=3.3",
+    "pymupdf>=1.24",
+    "mammoth>=1.8",
+    "nh3>=0.2.17",
 ]
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2"]
 dev = [
     "pytest>=8",
-    "httpx>=0.27",
+    "httpx2>=2.18",
     "ruff>=0.6",
     "mypy>=1.11",
     "psycopg[binary]>=3.2",
@@ -49,11 +53,23 @@ ignore = [
     "RUF003",
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/samples.py" = ["E501"]  # XML et textes d'exemple écrits d'un seul tenant
+
 [tool.mypy]
 python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
 exclude = ["migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["mammoth", "mammoth.*", "pymupdf", "pymupdf.*"]
+ignore_missing_imports = true
+follow_untyped_imports = false
+
+[[tool.mypy.overrides]]
+module = ["app.services.formats"]
+disallow_untyped_calls = false
 
 [[tool.mypy.overrides]]
 module = ["tests.*"]

@@ -70,6 +70,14 @@ class Settings(BaseSettings):
         return self.data_dir / "originals"
 
     @property
+    def tmp_dir(self) -> Path:
+        return self.data_dir / "tmp"
+
+    @property
+    def max_upload_bytes(self) -> int:
+        return self.max_upload_mb * 1024 * 1024
+
+    @property
     def heartbeat_file(self) -> Path:
         return self.data_dir / "worker.heartbeat"
 
@@ -79,7 +87,7 @@ class Settings(BaseSettings):
         return [s.get_secret_value() for s in secrets if s and s.get_secret_value()]
 
     def ensure_dirs(self) -> None:
-        for path in (self.data_dir, self.originals_dir):
+        for path in (self.data_dir, self.originals_dir, self.tmp_dir):
             path.mkdir(parents=True, exist_ok=True)
 
 

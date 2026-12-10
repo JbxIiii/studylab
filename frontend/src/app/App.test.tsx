@@ -16,9 +16,9 @@ describe('Navigation', () => {
 
   it('ouvre chaque écran prévu avec son titre et sa phase', async () => {
     mockHealth(HEALTHY)
-    renderApp('/importer')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Importer' })).toBeInTheDocument()
-    expect(screen.getByText('Prévu en phase 1')).toBeInTheDocument()
+    renderApp('/exercices')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Exercices' })).toBeInTheDocument()
+    expect(screen.getByText('Prévu en phase 5')).toBeInTheDocument()
   })
 
   it('marque le lien actif et navigue au clic', async () => {

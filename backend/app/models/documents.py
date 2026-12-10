@@ -45,6 +45,7 @@ class SourceFile(UUIDPrimaryKey, CreatedAt, Base):
     extension: Mapped[str] = mapped_column(String(16))
     storage_key: Mapped[str] = mapped_column(String(255), unique=True)
     page_count: Mapped[int | None] = mapped_column(Integer)
+    text_encoding: Mapped[str | None] = mapped_column(String(32))  # formats texte seulement
 
     documents: Mapped[list[Document]] = relationship(back_populates="source_file")
 
